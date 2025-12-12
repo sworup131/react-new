@@ -1,23 +1,25 @@
-import React, { useEffect,useLayoutEffect} from "react"
+import React, { useEffect,useLayoutEffect,useReducer} from "react"
 import axios from "axios";
+const initialState = { count: 0 };
 
-
-//useLayoutEffect hook
-function App(){
-        const handleSubmit = (e)=>{
-            e.preventDefault();
-            console.log("form submitted")
-        }
-        return <div>
-                <form onSubmit={handleSubmit} autoComplete="off">
-                <input type="text" name="email"></input><br></br>
-                <input type="text" name="password"></input><br></br>
-                <input type="text" name="address"></input><br></br>
-                <input type="text" name="contact"></input>
-                <input type="submit"></input>
-
-            </form>
-        </div>
+function reducer(state,action){
+    console.log(action)
+    switch (action.type) {
+    case "INCREMENT":
+      return { count: state.count + 1 };
+    case "DECREMENT":
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
 }
 
+function App(){
+        const [state,dispatch] = useReducer(reducer,{count:0})
+        return<div>
+                {state.count}
+                <button onClick={()=>dispatch({type :"INCREMENT"})}>increase</button>
+                <button onClick={()=>dispatch({type :"DECREMENT"})}>decrease</button>
+            </div>
+} 
 export default App;
